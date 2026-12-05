@@ -2,10 +2,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Device } from "@twilio/voice-sdk";
 
 type Message = { role: "user" | "assistant"; content: string };
-const endpoint = (import.meta.env.PUBLIC_AGENT_URL ?? "").replace(/\/$/, "");
+const defaultEndpoint = (import.meta.env.PUBLIC_AGENT_URL ?? "").replace(/\/$/, "");
 const suggestions = ["What has Nikema built with AI?", "Tell me about her developer advocacy experience.", "Which project should I explore first?"];
 
-export function AskNikema() {
+export function AskNikema({ endpoint = defaultEndpoint }: { endpoint?: string } = {}) {
   const inputId = useId();
   const [mode, setMode] = useState<"chat" | "voice">("chat");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -30,7 +30,7 @@ export function AskNikema() {
       .catch(() => {})
       .finally(() => setChecking(false));
     return () => { controller.abort(); if (callTimeout.current) clearTimeout(callTimeout.current); request.current?.abort(); callGeneration.current++; device.current?.destroy(); };
-  }, []);
+  }, [endpoint]);
 
   async function ask(text: string) {
     const content = text.trim();
