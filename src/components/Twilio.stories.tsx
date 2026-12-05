@@ -88,3 +88,15 @@ export const VoiceUnavailable: Story = {
     await expect(await canvas.findByRole("alert")).toHaveTextContent("Voice is unavailable right now. Please try typed chat.");
   },
 };
+
+/** Includes the handoff below the hero so its spacing can be reviewed in context. */
+export const HeroToProfile: Story = {
+  parameters: { layout: "fullscreen" },
+  render: () => <main className="page">
+    <Hero profile={profile} companyNote={company} frozen />
+    <div id="profile" className="profile-intro" tabIndex={-1}>
+      <h2>The full profile</h2>
+      <p>Everything in the room, no controller required.</p>
+    </div>
+  </main>,
+};
