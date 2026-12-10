@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DotGothic16&family=Press+Start+2P&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --paper: #f6efd9; --paper-dot: #ebe1c2; --box: #fffdf6; --ink: #2a2230; --ink-2: #554a5e;
@@ -36,7 +36,37 @@
     box-shadow: 0 0 0 8px var(--ink); margin: 8px; padding: 12px 18px; font-size: 21px; color: var(--green); white-space: nowrap;
   }
   .url { font: 18px/1 var(--px); color: var(--blue); }
+  html.x-cover, html.x-cover body { width: 1500px; height: 500px; }
+  /* The covers use the site's current type: Space Grotesk headings, DM Sans body. */
+  html.x-cover { --px: "Space Grotesk", sans-serif; --body: "DM Sans", sans-serif; }
+  .x-cover .bezel p { font-size: 13px; font-weight: 600; }
+  .x-cover .tag { font-size: 20px; font-weight: 700; letter-spacing: .06em; }
+  .x-cover .url { font-size: 24px; font-weight: 600; }
+  .x-cover body { gap: 64px; padding: 0 70px 0 180px; }
+  .x-cover .shell { padding: 16px 16px 22px; border-radius: 16px 16px 36px 16px; }
+  .x-cover .bezel { padding: 14px 18px 12px; }
+  .x-cover canvas { width: 320px; height: 288px; }
+  .x-cover .copy { gap: 22px; }
+  .x-cover h1 { font-size: 72px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+  .x-cover .headline { font-size: 32px; }
+  .x-cover .headline span { display: inline; }
+  .x-cover .headline span + span::before { content: " "; }
+  .x-cover .box { font-size: 23px; }
+  html.linkedin-cover, html.linkedin-cover body { width: 1584px; height: 396px; }
+  .linkedin-cover body { gap: 48px; padding: 0 70px 0 300px; }
+  .linkedin-cover canvas { width: 280px; height: 252px; }
+  .linkedin-cover .copy { gap: 18px; }
+  .linkedin-cover h1 { font-size: 62px; }
+  .linkedin-cover .headline { font-size: 30px; }
+  .linkedin-cover .box { font-size: 21px; padding: 10px 16px; }
 </style>
+<script>
+  const format = new URLSearchParams(location.search).get("format");
+  if (format === "x-cover" || format === "linkedin-cover") {
+    document.documentElement.classList.add("x-cover");
+  }
+  if (format === "linkedin-cover") document.documentElement.classList.add("linkedin-cover");
+</script>
 </head>
 <body>
   <div class="shell">
