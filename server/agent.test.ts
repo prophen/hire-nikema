@@ -12,6 +12,10 @@ test("knowledge includes the actual résumé and built profile", () => {
   const knowledge = loadKnowledge();
   assert.match(knowledge, /PayPal/); assert.match(knowledge, /Impossible Hires/);
   assert.match(knowledge, /PUBLIC PROFILE/); assert.match(knowledge, /RESUME/);
+  for (const name of ["Pocket Studio", "Ask the Room", "Shipped It", "Thoughtjar", "Clipboard Remix", "MotionBrief"]) {
+    assert.match(knowledge, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+  assert.doesNotMatch(knowledge, /Harakumo|Cognition|Composio|OpenAI Foundation Fellowship/);
 });
 test("phone is reachable on the main page and enabled company pages", () => {
   for (const company of [undefined, { name: "Twilio", agent: true }]) {

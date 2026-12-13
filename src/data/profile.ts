@@ -143,23 +143,70 @@ export const profile = {
       ],
     },
     {
-      slug: "dot-md",
+      slug: "pocket-studio",
+      name: "Pocket Studio",
+      url: "https://github.com/prophen/pocket-studio",
+      tagline: "Text a prompt or photo, get a poster or a 5-second clip back in iMessage, with the exact cost.",
+      stack: ["Cloudflare Workers", "Hono", "Durable Objects", "TypeScript", "Keiki", "Monid"],
+      learned:
+        "A per-run receipt is easier to trust than a $129 monthly subscription. The studio lives in the iMessage thread.",
+      links: [
+        { label: "Video demo", href: "https://x.com/NikemaCodes/status/2131955902572110232" },
+      ],
+    },
+    {
+      slug: "ask-the-room",
+      name: "Ask the Room",
+      url: "https://beaming-pika-848.convex.site",
+      tagline: "Live questions and upvotes for a talk, updating on screen without a refresh.",
+      stack: ["Convex", "Convex Auth", "React", "Vite", "TypeScript", "Tailwind", "Storybook"],
+      hard: "Installed Convex skills contradicted the version-matched docs.",
+      learned:
+        "The docs were right. I logged the snags in a reusable component a reviewer can challenge.",
+      links: [
+        { label: "Code", href: "https://github.com/prophen/ask-the-room" },
+        { label: "Video demo", href: "https://www.youtube.com/watch?v=PrWpuk5rGHA" },
+        { label: "Case study", href: "https://work.nikema.dev/case-studies/ask-the-room" },
+      ],
+    },
+    {
+      slug: "thoughtjar",
+      name: "Thoughtjar",
+      url: "https://thoughtjar.app",
+      tagline: "Record a thought, replay it, and turn it into something useful, with Pip the firefly and a morning rewind.",
+      stack: ["React", "TypeScript", "tRPC", "OpenAI"],
+      hard: "A failed recording could be silence, a missing upload, or a file the browser would not play.",
+      learned:
+        "I split those states in the UI, and I kept Pip on the memo library instead of general knowledge.",
+      links: [
+        { label: "Code", href: "https://github.com/prophen/voice-memo" },
+        { label: "Case study", href: "https://work.nikema.dev/case-studies/thoughtjar" },
+      ],
+    },
+    {
+      slug: "shipped-it",
+      name: "Shipped It",
+      url: "https://shipped-it.netlify.app",
+      tagline: "A 2026 builder rewind from public GitHub, Substack, and YouTube, with a Mixtape mode.",
+      stack: ["React", "Vite", "TypeScript", "Netlify Functions", "Netlify Database", "OpenAI"],
+      learned:
+        "Built for Hackyard Yard #8 and Netlify Unwrapped. Story screens and a share card can carry a year of public shipping history.",
+      links: [
+        { label: "Code", href: "https://github.com/prophen/shipped-it" },
+      ],
+    },
+  ] satisfies Project[],
+
+  moreProjects: [
+    {
       name: "dot-md",
       url: "https://dotmd.page",
-      tagline: "A person.md file, at a URL that's yours.",
-      stack: ["Markdown", "Agents"],
-      hard: "Designing one profile format readable by both people and AI agents.",
-      learned: "How to treat AI agents as users and design features with them in mind.",
+      note: "A person.md file, at a URL that's yours.",
     },
-
     {
-      slug: "fact-card-workflow",
       name: "Fact Card Workflow",
-      stack: ["AI SDK", "Sanity", "Exa"],
-      hard: "Keeping AI claim checking separate from human approval to publish.",
-      learned: "Added rejection, revision, and review history before publication to Sanity.",
-      tagline: "AI fact cards checked against their sources, with human review",
       url: "https://fact-card-workflow.nikema.dev/",
+      note: "AI fact cards checked against their sources, with human review.",
       links: [
         { label: "Code", href: "https://github.com/prophen/fact-card-workflow" },
         { label: "Walkthrough", href: "https://portfolio.nikema.dev/videos#fact-card-approval-gate" },
@@ -167,13 +214,9 @@ export const profile = {
       ],
     },
     {
-      slug: "ask-california-black-stories",
       name: "Ask California Black Stories",
-      stack: ["Next.js", "AI SDK", "Sanity Context MCP"],
-      hard: "Preventing general-knowledge fallback and fabricated citation URLs.",
-      learned: "Tightened answer boundaries and supplied real source URLs, documenting the verification limits.",
-      tagline: "Q&A agent over a 150-story archive that answers with source links",
       url: "https://californiablackstories.com/",
+      note: "Q&A over a 150-story archive that answers with source links.",
       links: [
         { label: "Code", href: "https://github.com/prophen/california-black-stories" },
         { label: "Walkthrough", href: "https://portfolio.nikema.dev/videos#ask-california-black-stories" },
@@ -181,22 +224,24 @@ export const profile = {
       ],
     },
     {
-      slug: "motionbrief",
       name: "MotionBrief",
-      stack: ["Cloudflare Workers", "OpenAI", "fal", "ElevenLabs", "Shotstack"],
-      hard: "Getting consistent video output and preserving editable work across reloads.",
-      learned: "Used deterministic camera moves and documented resumable jobs, durable storage, and render preflight checks.",
-      tagline: "Turns a campaign brief into a short video on Cloudflare Workers",
       url: "https://motion-brief.app.space/",
+      note: "Turns a campaign brief into a short video on Cloudflare Workers.",
       links: [
         { label: "Code", href: "https://github.com/prophen/motion-brief" },
         { label: "Walkthrough", href: "https://portfolio.nikema.dev/videos#motionbrief" },
         { label: "Case study", href: "https://work.nikema.dev/case-studies/motionbrief" },
       ],
     },
-  ] satisfies Project[],
-
-  moreProjects: [] as MoreProject[],
+    {
+      name: "Clipboard Remix",
+      url: "https://github.com/prophen/pastebot-remix",
+      note: "Native macOS clipboard manager for text and screenshots. Hackyard #7, v0.5.0 prerelease.",
+      links: [
+        { label: "Download", href: "https://github.com/prophen/pastebot-remix/releases/tag/v0.5.0" },
+      ],
+    },
+  ] satisfies MoreProject[],
 
   content: [
     { label: "PayPal Donate SDK tutorial", note: "guide + 3 demo implementations", href: "https://developer.paypal.com/community/blog/how-to-add-donations-to-your-website-with-paypals-donate-sdk/" },
