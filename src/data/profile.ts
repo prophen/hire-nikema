@@ -193,6 +193,7 @@ export const profile = {
         "Built for Hackyard Yard #8 and Netlify Unwrapped. Story screens and a share card can carry a year of public shipping history.",
       links: [
         { label: "Code", href: "https://github.com/prophen/shipped-it" },
+        { label: "Video demo", href: "https://www.youtube.com/watch?v=JuxDSAPDnr4" },
       ],
     },
   ] satisfies Project[],
