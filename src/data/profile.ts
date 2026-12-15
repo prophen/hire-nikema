@@ -188,11 +188,14 @@ export const profile = {
       name: "Shipped It",
       url: "https://shipped-it.netlify.app",
       tagline: "A 2026 builder rewind from public GitHub, Substack, and YouTube, with a Mixtape mode.",
+      badge: "🥈 2nd place · Hackyard Yard #8",
+      badgeUrl: "https://hackyard.tech/yards/yard-8",
       stack: ["React", "Vite", "TypeScript", "Netlify Functions", "Netlify Database", "OpenAI"],
       learned:
         "Built for Hackyard Yard #8 and Netlify Unwrapped. Story screens and a share card can carry a year of public shipping history.",
       links: [
         { label: "Code", href: "https://github.com/prophen/shipped-it" },
+        { label: "Video demo", href: "https://www.youtube.com/watch?v=JuxDSAPDnr4" },
       ],
     },
   ] satisfies Project[],
